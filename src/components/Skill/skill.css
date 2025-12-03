@@ -1,0 +1,128 @@
+/* --- Variables --- */
+:root {
+  --neon-cyan: #00f3ff;
+  --bg-black: #000000;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(0, 243, 255, 0.2);
+  --text-white: #ffffff;
+}
+
+/* --- Main Section Container --- */
+#skill {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-black);
+  
+  /* Flexbox Layout to Center Everything */
+  display: flex;
+  flex-wrap: wrap;       /* Allows items to wrap to next line */
+  justify-content: center; /* Centers items horizontally */
+  align-content: center;   /* Centers items vertically (if full height) */
+  gap: 2rem;               /* Space between the boxes */
+  
+  /* "Space from Right Left" */
+  padding: 4rem 10%;       /* 10% padding on sides ensures space */
+  box-sizing: border-box;  /* Ensures padding doesn't break width */
+  position: relative;
+}
+
+/* Background Grid Texture */
+#skill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* --- The Title --- */
+.skills-title {
+  width: 100%;           /* Forces title to take full row */
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+  z-index: 1;
+}
+
+/* --- The Boxes (Categories) --- */
+.skills-category {
+  /* Box Dimensions */
+  width: 100%;           /* Default to full width on mobile */
+  max-width: 500px;      /* Never get wider than this */
+  min-height: 180px;     /* Ensures boxes look uniform */
+  
+  /* Glassmorphism Styling */
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2rem;
+  
+  /* Text Alignment */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  
+  /* Animation */
+  transition: all 0.3s ease;
+  cursor: default;
+  z-index: 1;
+}
+
+/* Hover Effect */
+.skills-category:hover {
+  transform: translateY(-10px); /* Lifts up */
+  border-color: var(--neon-cyan);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(0, 243, 255, 0.2);
+  background: rgba(0, 243, 255, 0.05);
+}
+
+.skills-category h3 {
+  color: var(--text-white);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.skills-category p {
+  color: #cccccc;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* --- Responsive Rules --- */
+
+/* Desktop: Make it a 2x2 Grid */
+@media screen and (min-width: 768px) {
+  .skills-category {
+    /* (100% / 2) minus the gap space = Perfect 2 columns */
+    width: calc(50% - 2rem); 
+  }
+}
+
+/* Mobile: Ensure padding isn't too huge */
+@media screen and (max-width: 768px) {
+  #skill {
+    padding: 4rem 5%; /* Less side padding on phones */
+  }
+  
+  .skills-title {
+    font-size: 2.5rem;
+  }
+}

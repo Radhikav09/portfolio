@@ -1,0 +1,199 @@
+/* --- 1. Variables & Global Reset for this section --- */
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-purple: #00d9ff;
+    --bg-black: #000000;
+    --glass: rgba(255, 255, 255, 0.05);
+    --text-white: #ffffff;
+    --text-gray: white;
+}
+
+/* --- 2. Main Container (Mobile First) --- */
+#contactPage {
+    min-height: 100vh; /* Full screen */
+    width: 100vw;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    position: relative;
+    overflow: hidden; /* Keeps glow effects inside */
+    font-family: 'Inter', sans-serif;
+    padding-bottom: 4rem; /* Space for footer */
+}
+
+/* Add a subtle background grid effect */
+#contactPage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* --- 3. Typography --- */
+.contactPageTitle {
+    font-size: 2.5rem; /* Slightly smaller on mobile for safety */
+    margin-bottom: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    /* Neon Text Effect */
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-white);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.contactDesc {
+    padding: 0 2rem;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-gray);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- 4. The Form (Glassmorphism) --- */
+.contactForm {
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90vw;
+    max-width: 40rem; /* Constrain width on large screens */
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.02); /* Very subtle glass */
+    backdrop-filter: blur(5px);
+    padding: 2rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- 5. Inputs & Textarea --- */
+.name, .email, .msg {
+    font-size: 1rem;
+    width: 100%;
+    max-width: 100%; /* Fixes overflow issues */
+    margin: 0.75rem 0;
+    padding: 1rem 1.5rem;
+    color: var(--text-white);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    background: rgba(0, 0, 0, 0.5); /* Darker semi-transparent bg */
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+/* Input Focus Effects */
+.name:focus, .email:focus, .msg:focus {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 243, 255, 0.05); /* Slight cyan tint */
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+    transform: scale(1.01);
+}
+
+.msg {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* --- 6. The Button (Neon Glow) --- */
+.submitBtn {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50px; /* Fully rounded pill shape */
+    margin: 2rem 0;
+    padding: 0.8rem 3.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+.submitBtn:hover {
+    background: var(--neon-cyan);
+    color: #000; /* Text turns black for contrast */
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+    transform: translateY(-3px);
+}
+
+.submitBtn:active {
+    transform: scale(0.95);
+}
+
+/* --- 7. Social Links --- */
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem; /* Better spacing than margins */
+    margin-top: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.link {
+    object-fit: cover;
+    height: 2.5rem;
+    width: 2.5rem;
+    /* Invert colors to make black icons white, then drop-shadow for glow */
+   
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.link:hover {
+    transform: translateY(-5px) scale(1.1);
+    filter: invert(1) drop-shadow(0 0 10px var(--neon-purple)); /* Purple glow on hover */
+}
+
+/* --- 8. Client Section (Hidden/Optional styling) --- */
+/* Kept clean just in case you use it later */
+#clients {
+    padding: 2rem;
+    width: 100%;
+    display: none; /* Hide if you deleted the HTML, show if you kept it */
+}
+
+.clientDesc {
+    display: none; 
+}
+
+/* --- 9. Desktop Adjustments (Media Query) --- */
+@media screen and (min-width: 768px) {
+    .contactPageTitle {
+        font-size: 3.5rem;
+    }
+
+    .contactForm {
+        padding: 3rem;
+        border: 1px solid rgba(255, 255, 255, 0.1); /* Stronger border on desktop */
+    }
+
+    .name, .email, .msg {
+        margin: 1rem 0; /* More spacing on desktop */
+    }
+}

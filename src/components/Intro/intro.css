@@ -1,0 +1,137 @@
+/* --------------------------------------
+   MOBILE FIRST (Default)
+--------------------------------------- */
+
+#intro {
+  width: 100%;
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+
+  display: flex;
+  flex-direction: column;       /* Mobile default */
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 6%;
+  box-sizing: border-box;
+  text-align: center;
+  gap: 30px;
+}
+
+/* -------- TEXT AREA -------- */
+
+.introtext {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.introcontent {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.introinfo {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.introname {
+  color: #4de4ff;
+  font-weight: 700;
+}
+
+.introPara {
+  line-height: 1.6;
+  color: #ddd;
+  max-width: 95%;
+  margin: 10px auto 0;
+  font-size: 0.95rem;
+}
+
+/* -------- IMAGE (Visible on Mobile) -------- */
+
+.introimage {
+  width: 100%;
+  max-width: 330px;            /* suitable for mobile */
+  object-fit: contain;
+  animation: fadeIn 1.2s ease;
+}
+
+/* -------- BUTTON -------- */
+
+.hiremebtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background-color: #4deaff;
+  color: white;
+
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+
+  font-size: 1rem;
+  cursor: pointer;
+
+  margin: 20px auto 0;
+
+  box-shadow: 0 0 15px rgba(77, 213, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hiremebtn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(77, 255, 231, 0.8);
+}
+
+.hiremebtn img {
+  width: 24px;
+}
+
+/* --------------------------------------
+   DESKTOP / LARGE SCREEN STYLES
+--------------------------------------- */
+
+@media (min-width: 900px) {
+
+  #intro {
+    flex-direction: row;             /* Original layout */
+    justify-content: space-between;
+    text-align: left;
+    padding: 0 8%;
+    gap: 40px;
+  }
+
+  .introcontent {
+    font-size: 1.2rem;
+  }
+
+  .introinfo {
+    font-size: 2.2rem;
+  }
+
+  .introPara {
+    max-width: 600px;
+    margin: 10px 0 0 0;
+  }
+
+  .introimage {
+    flex: 1;
+    max-width: 450px;               /* Original desktop size */
+    margin-top: 0;
+  }
+
+  .hiremebtn {
+    margin: 20px 0 0 0;
+  }
+}
+
+/* -------- Animation -------- */
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
